@@ -1,0 +1,34 @@
+# Nilewell Security
+
+Owner: Dina Khalil.
+
+`nwsec` reads local staff sign-in logs so the Nilewell security team can replay detections and check alerts. Our tools read files. They never connect to the portal, the shop or any other system.
+
+## Set up
+
+Use Python 3.12 or newer. From the repository root, make a virtual environment for your system.
+
+```powershell
+# Windows (PowerShell)
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+```sh
+# macOS or Linux
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m ruff check .
+```
+
+## Folders
+
+| Folder | What it holds |
+| --- | --- |
+| `src/nwsec/` | The log tools and detection rules. |
+| `tests/` | The team's tests. |

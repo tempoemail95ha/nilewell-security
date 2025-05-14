@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 0.3.0 (2025-05-14)
+
+Add SIGNIN-01.
+
 ## 0.2.0 (2025-03-18)
 
 Add SIGNIN-02.

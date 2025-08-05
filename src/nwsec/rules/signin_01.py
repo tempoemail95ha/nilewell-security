@@ -2,8 +2,8 @@
 from collections import defaultdict, deque
 from datetime import timedelta
 
+from nwsec.alerts import Alert
 from nwsec.logs import SigninEvent
-from nwsec.rules.signin_02 import Alert
 
 RULE_ID = "SIGNIN-01"
 TITLE = "Many failed staff sign-ins from one address"

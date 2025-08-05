@@ -26,6 +26,13 @@ python -m pytest
 python -m ruff check .
 ```
 
+## Use the tools
+
+```sh
+python -m nwsec rules
+python -m nwsec replay <sign-in-log> --rule SIGNIN-01
+```
+
 ## Folders
 
 | Folder | What it holds |

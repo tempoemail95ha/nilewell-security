@@ -1,20 +1,9 @@
 """Detect many failed sign-ins on one staff account."""
 from collections import defaultdict, deque
-from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import timedelta
 
+from nwsec.alerts import Alert
 from nwsec.logs import SigninEvent
-
-
-@dataclass(frozen=True)
-class Alert:
-    """One result from a detection rule."""
-
-    rule: str
-    time: datetime
-    key: str
-    count: int
-    note: str = ""
 
 RULE_ID = "SIGNIN-02"
 TITLE = "Many failed sign-ins on one staff account"

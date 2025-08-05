@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 1.0.0 (2025-08-05)
+
+Add the `replay` and `top` commands.
+
 ## 0.3.0 (2025-05-14)
 
 Add SIGNIN-01.

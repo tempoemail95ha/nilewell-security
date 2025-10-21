@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 1.1.0 (2025-10-21)
+
+Add a page per rule, checked by tests.
+
 ## 1.0.0 (2025-08-05)
 
 Add the `replay` and `top` commands.

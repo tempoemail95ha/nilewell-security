@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 1.2.0 (2026-02-11)
+
+Add the privacy policy, glossary and onboarding.
+
 ## 1.1.0 (2025-10-21)
 
 Add a page per rule, checked by tests.

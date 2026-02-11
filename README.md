@@ -39,3 +39,6 @@ python -m nwsec replay <sign-in-log> --rule SIGNIN-01
 | --- | --- |
 | `src/nwsec/` | The log tools and detection rules. |
 | `tests/` | The team's tests. |
+| `docs/` | Detection pages, policies and setup. |
+
+Detection pages belong to the detection engineer and policies to the privacy officer.

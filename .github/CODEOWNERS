@@ -1,0 +1,4 @@
+* @nilewell-pharmacies/security
+/docs/policies/ @nilewell-pharmacies/privacy
+/data/ @nilewell-pharmacies/soc
+/docs/detections/ @nilewell-pharmacies/detection

@@ -55,6 +55,49 @@ def test_settings(rule_id):
     assert quiet == 60 and f"| Limit | 1 alert per {group} per hour |" in content
 
 
+def test_privacy_sentences():
+    content = (DOCS / "policies/privacy-in-logs.md").read_text(encoding="utf-8")
+    for sentence in (
+        "Logs may hold staff account codes, addresses, times, pages asked and answers.",
+        "Logs never hold a customer's name, phone number, email address, medicine, prescription or photo.",
+        "Shop pages name products by code, never by name, so a log never shows what a customer bought.",
+        "Staff sign-in logs are kept for 180 days and shop logs for 30 days.",
+        "The logs in `data/` are invented copies for testing. No real person is in them.",
+        "Any password, key or token in a sample file is fake and is marked FAKE.",
+    ):
+        assert sentence in content
+
+
+def test_glossary():
+    text = (DOCS / "handbook/glossary.md").read_text(encoding="utf-8").lower()
+    for term in ("alert", "detection rule", "false alarm (noise)", "on call", "password spraying",
+                 "replay", "runbook", "sliding window", "soc", "threshold", "triage"):
+        assert f"| {term} |" in text
+    assert "trying a few passwords on each of many accounts" in text
+    assert "security operations centre" in text
+
+
+def test_contributing():
+    text = Path("CONTRIBUTING.md").read_text(encoding="utf-8")
+    for required in (
+        "fix/", "feat/", "docs/", "under 72 characters", "in brackets", "one change",
+        "tests and Ruff", "tests/", ".github/", "data/", "docs/detections/", "conftest.py",
+        "pytest setting", "learner_tests/", "test_mine_*.py", "no skip markers", "squash merge",
+        "**issue**", "**suggestion**", "**question**", "**nit**", "**praise**",
+        "The author answers every comment.",
+        "Never add code that attacks, scans or signs in to any system.",
+        "No real password, key or token in code, tests, chat or tickets.",
+    ):
+        assert required.lower() in text.lower()
+
+
+def test_template_headings():
+    text = Path(".github/pull_request_template.md").read_text(encoding="utf-8")
+    assert [line for line in text.splitlines() if line.startswith("## ")] == [
+        "## What changed", "## Why", "## How I checked it", "## AI tools used", "## Checklist"]
+    assert "Ticket:" in text and "None, or which tool and for what" in text
+
+
 def test_decision_headers():
     expected = (
         ("0001-rules-read-files-only.md", "2025-03-02", "Tarek Nassar"),

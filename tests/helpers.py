@@ -1,7 +1,7 @@
 """Small time-ordered fixtures for the detection rules."""
 from datetime import datetime
 
-from nwsec.logs import SigninEvent
+from nwsec.logs import SigninEvent, WebEvent
 
 ACCOUNTS = tuple(sorted(
     f"{branch}.{role}{i}"
@@ -20,3 +20,9 @@ def utc(time: str) -> datetime:
 def signin(time: str, account: str, source_ip: str, outcome: str = "failure") -> SigninEvent:
     """Build a sign-in fixture."""
     return SigninEvent(utc(time), account, source_ip, outcome)
+
+
+
+def web(time: str, source_ip: str, path: str, status: int = 404) -> WebEvent:
+    """Build a shop response fixture."""
+    return WebEvent(utc(time), source_ip, "GET", path, status, 153, "NilewellApp/4.2 (Android)")

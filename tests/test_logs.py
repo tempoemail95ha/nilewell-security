@@ -8,10 +8,12 @@ from nwsec.logs import (
     branch_code,
     log_kind,
     parse_signin_line,
+    parse_web_line,
     read_events,
     read_signin_events,
+    read_web_events,
 )
-from tests.helpers import signin
+from tests.helpers import signin, utc
 
 RECORD = dict(time="2025-03-01T13:25:08Z", account="abb.asst3",
               source_ip="203.0.113.200", outcome="success")
@@ -108,6 +110,7 @@ def test_equal_times(tmp_path):
 
 def test_known_kinds():
     assert log_kind("data/logs/staff-signin-example.jsonl") == "signin"
+    assert log_kind("data/logs/shop-web-example.log") == "web"
 
 
 def test_unknown_kind():
@@ -117,3 +120,43 @@ def test_unknown_kind():
 
 def test_branch_code():
     assert branch_code("abb.asst3") == "abb"
+
+
+WEB = (
+    '192.0.2.44 - - [07/Nov/2026:14:02:00 +0000] "GET /img/banner-ramadan-2026.png HTTP/1.1" '
+    '404 153 "-" "NilewellApp/3.9 (Android)"'
+)
+
+
+def test_web_valid(tmp_path):
+    path = tmp_path / "shop-web-example.log"
+    path.write_bytes(("\r\n" + WEB + "\r\n").encode("utf-8"))
+    event, = read_web_events(path)
+    assert read_events(path) == [event]
+    assert (event.time, event.source_ip, event.method, event.path) == (
+        utc("2026-11-07T14:02:00Z"), "192.0.2.44", "GET", "/img/banner-ramadan-2026.png")
+    assert (event.status, event.size, event.user_agent) == (404, 153, "NilewellApp/3.9 (Android)")
+
+
+def test_web_bad_line(tmp_path):
+    path = tmp_path / "shop-web-example.log"
+    path.write_text(WEB + "\nwrong\n", encoding="utf-8")
+    with pytest.raises(LogFormatError, match=":2: not a web log line"):
+        read_web_events(path)
+
+
+def test_web_bad_time():
+    with pytest.raises(ValueError, match="^bad time$"):
+        parse_web_line(WEB.replace("Nov", "Abc"))
+
+
+def test_web_bad_address():
+    with pytest.raises(ValueError, match="^bad address$"):
+        parse_web_line(WEB.replace("192.0.2.44", "invalid"))
+
+
+def test_english_months():
+    for number, month in enumerate(
+        ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1
+    ):
+        assert parse_web_line(WEB.replace("Nov", month)).time.month == number

@@ -1,16 +1,25 @@
-"""Read staff sign-ins from a file."""
+"""Read staff sign-ins and shop access logs from files."""
 import ipaddress
 import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypeVar
 
 _FIELDS = ("time", "account", "source_ip", "outcome")
 _SIGNIN_TIME = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 _ACCOUNT = re.compile(r"^[a-z]{3}\.(pharm|asst)[1-9][0-9]?$")
+
+_WEB = re.compile(
+    r'^(?P<ip>\S+) - - \[(?P<time>\d{2}/[A-Z][a-z]{2}/\d{4}:\d{2}:\d{2}:\d{2} \+0000)\] '
+    r'"(?P<method>[A-Z]+) (?P<path>\S+) HTTP/1\.1" (?P<status>\d{3}) (?P<size>\d+) '
+    r'"-" "(?P<agent>[^"]*)"$'
+)
+_MONTHS = {name: number for number, name in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1
+)}
 
 
 @dataclass(frozen=True)
@@ -21,6 +30,19 @@ class SigninEvent:
     account: str
     source_ip: str
     outcome: str
+
+
+@dataclass(frozen=True)
+class WebEvent:
+    """One response in the shop access log."""
+
+    time: datetime
+    source_ip: str
+    method: str
+    path: str
+    status: int
+    size: int
+    user_agent: str
 
 
 class LogFormatError(ValueError):
@@ -73,7 +95,24 @@ def parse_signin_line(line: str) -> SigninEvent:
     return SigninEvent(parsed_time, account, address, outcome)
 
 
-Event = TypeVar("Event", bound=SigninEvent)
+def parse_web_line(line: str) -> WebEvent:
+    """Read one shop access log line."""
+    match = _WEB.fullmatch(line)
+    if match is None:
+        raise ValueError("not a web log line")
+    raw = match["time"]
+    try:
+        time = datetime(
+            int(raw[7:11]), _MONTHS[raw[3:6]], int(raw[:2]), int(raw[12:14]),
+            int(raw[15:17]), int(raw[18:20]), tzinfo=UTC,
+        )
+    except (KeyError, ValueError):
+        raise ValueError("bad time") from None
+    return WebEvent(time, _checked_address(match["ip"]), match["method"], match["path"],
+                    int(match["status"]), int(match["size"]), match["agent"])
+
+
+Event = TypeVar("Event", SigninEvent, WebEvent)
 
 
 def _read(path: str | Path, parse: Callable[[str], Event]) -> list[Event]:
@@ -103,18 +142,24 @@ def read_signin_events(path: str | Path) -> list[SigninEvent]:
     return _read(path, parse_signin_line)
 
 
+def read_web_events(path: str | Path) -> list[WebEvent]:
+    """Read shop responses in time order."""
+    return _read(path, parse_web_line)
+
+
 def log_kind(path: str | Path) -> str:
     """Identify the kind of log by its file name."""
     name = Path(path).name
     if name.startswith("staff-signin-") and name.endswith(".jsonl"):
         return "signin"
+    if name.startswith("shop-web-") and name.endswith(".log"):
+        return "web"
     raise ValueError(f"unknown log file: {name}")
 
 
-def read_events(path: str | Path) -> list[SigninEvent]:
+def read_events(path: str | Path) -> list[SigninEvent] | list[WebEvent]:
     """Read a supported log file."""
-    log_kind(path)
-    return read_signin_events(path)
+    return read_signin_events(path) if log_kind(path) == "signin" else read_web_events(path)
 
 
 def branch_code(account: str) -> str:

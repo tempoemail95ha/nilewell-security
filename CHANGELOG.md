@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 1.3.0 (2026-06-16)
+
+Read the shop's web access log.
+
 ## 1.2.0 (2026-02-11)
 
 Add the privacy policy, glossary and onboarding.

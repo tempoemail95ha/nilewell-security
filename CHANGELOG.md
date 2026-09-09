@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 2.0.0 (2026-09-09)
+
+Add the shared window helper and WEB-01.
+
 ## 1.3.0 (2026-06-16)
 
 Read the shop's web access log.

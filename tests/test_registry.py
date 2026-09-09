@@ -6,6 +6,7 @@ from nwsec import rules
 EXPECTED = {
     "SIGNIN-01": ("nwsec.rules.signin_01", "Many failed staff sign-ins from one address"),
     "SIGNIN-02": ("nwsec.rules.signin_02", "Many failed sign-ins on one staff account"),
+    "WEB-01": ("nwsec.rules.web_01", "Many \"page not found\" answers from the shop to one address"),
 }
 
 

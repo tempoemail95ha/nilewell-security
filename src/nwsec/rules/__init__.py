@@ -21,6 +21,9 @@ RULES = {
     "SIGNIN-02": RuleInfo(
         "SIGNIN-02", "nwsec.rules.signin_02", "Many failed sign-ins on one staff account",
     ),
+    "WEB-01": RuleInfo(
+        "WEB-01", "nwsec.rules.web_01", "Many \"page not found\" answers from the shop to one address",
+    ),
 }
 
 

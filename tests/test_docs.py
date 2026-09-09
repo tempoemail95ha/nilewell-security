@@ -17,6 +17,11 @@ PAGES = {
         "Many tries on one account, from one place or many. Often a pharmacist back from leave; sometimes not.",
         "Active", 10, 10, "account",
     ),
+    "WEB-01": (
+        "WEB-01 counts \"page not found\" answers from the shop to one address. Thirty or more within any 5 minutes raise one alert for that address. An address gets at most one alert an hour.",
+        "Usually a broken link or an old app version, sometimes someone mapping the shop's pages. Either way the shop team should know.",
+        "Active", 30, 5, "address",
+    ),
 }
 
 
@@ -101,6 +106,7 @@ def test_template_headings():
 def test_decision_headers():
     expected = (
         ("0001-rules-read-files-only.md", "2025-03-02", "Tarek Nassar"),
+        ("0002-shared-window-helper.md", "2026-09-09", "Omar Hegazy and Dina Khalil"),
     )
     for name, date, owner in expected:
         text = (DOCS / "decisions" / name).read_text(encoding="utf-8")

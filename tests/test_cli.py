@@ -1,8 +1,14 @@
 """Check command output, errors and exit codes."""
 import json
+from pathlib import Path
 
 from nwsec import __version__, rules
 from nwsec.cli import main
+
+LOGS = Path("data/logs")
+QUIET = LOGS / "staff-signin-2026-11-03.jsonl"
+FORGOTTEN = LOGS / "staff-signin-2026-11-05.jsonl"
+SHOP = LOGS / "shop-web-2026-11-07.log"
 
 
 def command(capsys, *args, stdout="", stderr="", exit_code=0):
@@ -42,17 +48,15 @@ def test_rules(capsys):
     command(capsys, "rules", stdout=expected)
 
 
-def test_replay_quiet(capsys, tmp_path):
-    path = signin_file(tmp_path)
-    command(capsys, "replay", path, "--rule", "SIGNIN-01",
-            stdout=f"SIGNIN-01 on {path.name}: 1 events, 0 alerts\n")
+def test_replay_quiet(capsys):
+    command(capsys, "replay", QUIET, "--rule", "SIGNIN-01",
+            stdout="SIGNIN-01 on staff-signin-2026-11-03.jsonl: 194 events, 0 alerts\n")
 
 
-def test_replay_forgotten(capsys, tmp_path):
-    path = signin_file(tmp_path, rows=[{"account": "zam.pharm1"}] * 11)
-    command(capsys, "replay", path, "--rule", "SIGNIN-02",
-            stdout=f"SIGNIN-02 on {path.name}: 11 events, 1 alert\n"
-                   "2025-08-04T04:00:00Z  SIGNIN-02  zam.pharm1  count=10\n")
+def test_replay_forgotten(capsys):
+    command(capsys, "replay", FORGOTTEN, "--rule", "SIGNIN-02",
+            stdout="SIGNIN-02 on staff-signin-2026-11-05.jsonl: 203 events, 1 alert\n"
+                   "2026-11-05T07:06:40Z  SIGNIN-02  glm.pharm3  count=10\n")
 
 
 def test_top_accounts(capsys, tmp_path):
@@ -115,3 +119,26 @@ def test_unknown_log_filename(capsys, tmp_path):
     path = signin_file(tmp_path, "other.jsonl")
     command(capsys, "replay", path, "--rule", "SIGNIN-01",
             stderr="error: unknown log file: other.jsonl\n", exit_code=2)
+
+
+def test_bad_web_line(capsys, tmp_path):
+    path = tmp_path / "shop-web-bad.log"
+    path.write_text("wrong\n", encoding="utf-8")
+    command(capsys, "replay", path, "--rule", "WEB-01",
+            stderr=f"error: {path}:1: not a web log line\n", exit_code=1)
+
+
+def test_wrong_log_kind(capsys):
+    command(capsys, "replay", SHOP, "--rule", "SIGNIN-01",
+            stderr="error: SIGNIN-01 reads signin logs\n", exit_code=2)
+
+
+def test_top_rejects_web(capsys):
+    command(capsys, "top", SHOP, "--by", "source_ip",
+            stderr="error: top reads signin logs\n", exit_code=2)
+
+
+def test_replay_shop(capsys):
+    command(capsys, "replay", SHOP, "--rule", "WEB-01",
+            stdout="WEB-01 on shop-web-2026-11-07.log: 2400 events, 1 alert\n"
+                   "2026-11-07T09:42:27Z  WEB-01  203.0.113.140  count=30\n")

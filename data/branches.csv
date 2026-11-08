@@ -1,0 +1,43 @@
+code,name,city,address,pharmacists,assistants
+hel,Heliopolis,Cairo,198.51.100.1,5,7
+nsr,Nasr City,Cairo,198.51.100.2,6,8
+maa,Maadi,Cairo,198.51.100.3,5,7
+zam,Zamalek,Cairo,198.51.100.4,3,5
+dtn,Downtown,Cairo,198.51.100.5,3,5
+shb,Shubra,Cairo,198.51.100.6,3,5
+abb,Abbassia,Cairo,198.51.100.7,3,5
+mok,Mokattam,Cairo,198.51.100.8,3,5
+ncr,New Cairo,Cairo,198.51.100.9,3,5
+reh,Rehab,Cairo,198.51.100.10,3,5
+she,Sheraton,Cairo,198.51.100.11,3,5
+ams,Ain Shams,Cairo,198.51.100.12,3,5
+mrg,Marg,Cairo,198.51.100.13,3,5
+hlw,Helwan,Cairo,198.51.100.14,3,5
+man,Manial,Cairo,198.51.100.15,3,5
+gdc,Garden City,Cairo,198.51.100.16,3,5
+mat,Matariya,Cairo,198.51.100.17,3,5
+zet,Zeitoun,Cairo,198.51.100.18,3,5
+sho,Shorouk,Cairo,198.51.100.19,3,5
+mdn,Madinaty,Cairo,198.51.100.20,3,5
+szn,Sayeda Zeinab,Cairo,198.51.100.21,3,5
+hdk,Hadayek El Kobba,Cairo,198.51.100.22,3,5
+dsl,Dar El Salam,Cairo,198.51.100.23,3,5
+bas,Basatin,Cairo,198.51.100.24,3,5
+dok,Dokki,Giza,198.51.100.25,3,5
+moh,Mohandessin,Giza,198.51.100.26,5,7
+agz,Agouza,Giza,198.51.100.27,3,5
+hrm,Haram,Giza,198.51.100.28,3,5
+fai,Faisal,Giza,198.51.100.29,3,5
+oct,6th of October,Giza,198.51.100.30,3,5
+zyd,Sheikh Zayed,Giza,198.51.100.31,3,5
+imb,Imbaba,Giza,198.51.100.32,3,5
+ahr,Hadayek El Ahram,Giza,198.51.100.33,3,5
+gzs,Giza Square,Giza,198.51.100.34,3,5
+smo,Smouha,Alexandria,198.51.100.35,5,7
+sgb,Sidi Gaber,Alexandria,198.51.100.36,3,5
+mia,Miami,Alexandria,198.51.100.37,3,5
+stn,Stanley,Alexandria,198.51.100.38,3,5
+glm,Gleem,Alexandria,198.51.100.39,3,5
+mnd,Mandara,Alexandria,198.51.100.40,3,5
+agm,Agami,Alexandria,198.51.100.41,3,5
+rml,Raml Station,Alexandria,198.51.100.42,3,5

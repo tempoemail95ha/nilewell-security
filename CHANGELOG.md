@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 2.1.0 (2026-11-08)
+
+Add sample nights and a shop day.
+
 ## 2.0.0 (2026-09-09)
 
 Add the shared window helper and WEB-01.

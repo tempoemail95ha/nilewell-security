@@ -111,3 +111,9 @@ def test_decision_headers():
     for name, date, owner in expected:
         text = (DOCS / "decisions" / name).read_text(encoding="utf-8")
         assert f"Date: {date}\nStatus: Accepted\nDecided by: {owner}\n" in text
+
+
+def test_runbook_list():
+    text = (DOCS / "runbooks/README.md").read_text(encoding="utf-8")
+    assert "(on-call.md)" in text and "(web-01.md)" in text
+    assert "Sign-in alerts: being written (SEC-44)" in text

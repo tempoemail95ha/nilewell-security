@@ -1,0 +1,63 @@
+{
+  "staff-signin-2026-11-01.jsonl": {
+    "lines": 242,
+    "failures": 12,
+    "successes": 230,
+    "outside": [],
+    "overnight_exceptions": [],
+    "alerts": {
+      "SIGNIN-01": [],
+      "SIGNIN-02": []
+    }
+  },
+  "staff-signin-2026-11-03.jsonl": {
+    "lines": 194,
+    "failures": 4,
+    "successes": 190,
+    "outside": [],
+    "overnight_exceptions": [],
+    "alerts": {
+      "SIGNIN-01": [],
+      "SIGNIN-02": []
+    }
+  },
+  "staff-signin-2026-11-05.jsonl": {
+    "lines": 203,
+    "failures": 14,
+    "successes": 189,
+    "outside": [
+      "203.0.113.20"
+    ],
+    "overnight_exceptions": [],
+    "alerts": {
+      "SIGNIN-01": [],
+      "SIGNIN-02": [
+        [
+          "2026-11-05T07:06:40Z",
+          "glm.pharm3",
+          10,
+          ""
+        ]
+      ]
+    }
+  },
+  "shop-web-2026-11-07.log": {
+    "lines": 2400,
+    "failures": null,
+    "successes": null,
+    "outside": [
+      "203.0.113.140"
+    ],
+    "overnight_exceptions": [],
+    "alerts": {
+      "WEB-01": [
+        [
+          "2026-11-07T09:42:27Z",
+          "203.0.113.140",
+          30,
+          ""
+        ]
+      ]
+    }
+  }
+}

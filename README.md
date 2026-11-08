@@ -2,7 +2,7 @@
 
 Owner: Dina Khalil.
 
-`nwsec` reads local staff sign-in logs so the Nilewell security team can replay detections and check alerts. Our tools read files. They never connect to the portal, the shop or any other system.
+`nwsec` reads local staff sign-in and shop logs so the Nilewell security team can replay detections and check alerts. Our tools read files. They never connect to the portal, the shop or any other system.
 
 ## Set up
 
@@ -30,7 +30,7 @@ python -m ruff check .
 
 ```sh
 python -m nwsec rules
-python -m nwsec replay <sign-in-log> --rule SIGNIN-01
+python -m nwsec replay data/logs/staff-signin-2026-11-03.jsonl --rule SIGNIN-01
 ```
 
 ## Folders
@@ -40,5 +40,6 @@ python -m nwsec replay <sign-in-log> --rule SIGNIN-01
 | `src/nwsec/` | The log tools and detection rules. |
 | `tests/` | The team's tests. |
 | `docs/` | Detection pages, policies and setup. |
+| `data/` | Fictional logs and the branch roster. |
 
 Detection pages belong to the detection engineer and policies to the privacy officer.

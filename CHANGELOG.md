@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 2.1.1 (2026-11-10)
+
+Run lint and tests on Ubuntu and Windows.
+
 ## 2.1.0 (2026-11-08)
 
 Add sample nights and a shop day.

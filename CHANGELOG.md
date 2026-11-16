@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## 2.2.0 (2026-11-16)
+
+Plan SIGNIN-03, define the alert summary and add a folder for personal tests.
+
 ## 2.1.1 (2026-11-10)
 
 Run lint and tests on Ubuntu and Windows.

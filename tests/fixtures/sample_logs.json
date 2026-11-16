@@ -7,7 +7,15 @@
     "overnight_exceptions": [],
     "alerts": {
       "SIGNIN-01": [],
-      "SIGNIN-02": []
+      "SIGNIN-02": [],
+      "SIGNIN-03": [
+        [
+          "2026-11-01T06:07:20Z",
+          "198.51.100.2",
+          5,
+          "signed in: nsr.asst6"
+        ]
+      ]
     }
   },
   "staff-signin-2026-11-03.jsonl": {
@@ -18,7 +26,8 @@
     "overnight_exceptions": [],
     "alerts": {
       "SIGNIN-01": [],
-      "SIGNIN-02": []
+      "SIGNIN-02": [],
+      "SIGNIN-03": []
     }
   },
   "staff-signin-2026-11-05.jsonl": {
@@ -38,7 +47,8 @@
           10,
           ""
         ]
-      ]
+      ],
+      "SIGNIN-03": []
     }
   },
   "shop-web-2026-11-07.log": {

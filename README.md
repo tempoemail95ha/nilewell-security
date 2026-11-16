@@ -41,5 +41,6 @@ python -m nwsec replay data/logs/staff-signin-2026-11-03.jsonl --rule SIGNIN-01
 | `tests/` | The team's tests. |
 | `docs/` | Detection pages, policies and setup. |
 | `data/` | Fictional logs and the branch roster. |
+| `learner_tests/` | Personal tests. |
 
 Detection pages belong to the detection engineer and policies to the privacy officer.

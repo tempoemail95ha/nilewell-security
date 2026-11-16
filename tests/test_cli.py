@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from nwsec import __version__, rules
+from nwsec import rules, triage
 from nwsec.cli import main
 
 LOGS = Path("data/logs")
@@ -37,7 +37,7 @@ def counts_file(tmp_path):
 
 
 def test_version(capsys):
-    command(capsys, "--version", stdout=f"nwsec {__version__}\n")
+    command(capsys, "--version", stdout="nwsec 2.2.0\n")
 
 
 def test_rules(capsys):
@@ -142,3 +142,12 @@ def test_replay_shop(capsys):
     command(capsys, "replay", SHOP, "--rule", "WEB-01",
             stdout="WEB-01 on shop-web-2026-11-07.log: 2400 events, 1 alert\n"
                    "2026-11-07T09:42:27Z  WEB-01  203.0.113.140  count=30\n")
+
+
+def test_triage_availability(capsys):
+    if hasattr(triage, "summarise"):
+        command(capsys, "triage", QUIET, "--rule", "SIGNIN-01",
+                stdout="SIGNIN-01 on staff-signin-2026-11-03.jsonl: 194 events, 0 alerts\n")
+    else:
+        command(capsys, "triage", QUIET, "--rule", "SIGNIN-01",
+                stderr="error: triage is not available yet\n", exit_code=2)

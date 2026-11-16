@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nwsec"
-version = "2.1.1"
+version = "2.2.0"
 description = "Detection rules and log tools for the Nilewell security team"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -17,7 +17,8 @@ dev = ["pytest>=8.3,<9", "ruff==0.8.4"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "learner_tests"]
+pythonpath = ["services"]
 addopts = "-ra"
 
 [tool.ruff]

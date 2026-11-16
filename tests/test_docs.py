@@ -17,6 +17,11 @@ PAGES = {
         "Many tries on one account, from one place or many. Often a pharmacist back from leave; sometimes not.",
         "Active", 10, 10, "account",
     ),
+    "SIGNIN-03": (
+        "SIGNIN-03 raises one alert when a staff sign-in works from an address that failed on five or more different accounts in the 30 minutes before. The alert names the address and the account that signed in. An address gets at most one alert an hour.",
+        "If one of many tries works, someone may be inside a staff account. That cannot wait for the morning review.",
+        "Planned (SEC-45)", 5, 30, "address",
+    ),
     "WEB-01": (
         "WEB-01 counts \"page not found\" answers from the shop to one address. Thirty or more within any 5 minutes raise one alert for that address. An address gets at most one alert an hour.",
         "Usually a broken link or an old app version, sometimes someone mapping the shop's pages. Either way the shop team should know.",

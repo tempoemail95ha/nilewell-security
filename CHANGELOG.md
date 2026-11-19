@@ -2,6 +2,10 @@
 
 Owner: Tarek Nassar.
 
+## Unreleased
+
+SIGNIN-01 and SIGNIN-02 use the shared window helper (SEC-41).
+
 ## 2.2.0 (2026-11-16)
 
 Plan SIGNIN-03, define the alert summary and add a folder for personal tests.

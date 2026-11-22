@@ -6,6 +6,7 @@ import pytest
 from nwsec import triage
 from nwsec.alerts import Alert
 from nwsec.cli import main
+from nwsec.logs import read_signin_events
 from tests.helpers import signin, utc
 
 STARTER_NAMES = frozenset({"AlertSummary", "_utc", "dataclass", "datetime", "format_summary"})
@@ -97,3 +98,27 @@ def test_quiet_header_only(capsys):
     path = LOGS / "staff-signin-2026-11-03.jsonl"
     assert main(["triage", str(path), "--rule", "SIGNIN-01"]) == 0
     assert capsys.readouterr() == (f"SIGNIN-01 on {path.name}: 194 events, 0 alerts\n", "")
+
+
+def test_last_night_fields():
+    path = LOGS / "staff-signin-2026-11-22.jsonl"
+    alert = Alert("SIGNIN-01", utc("2026-11-22T01:16:20Z"), "203.0.113.77", 20)
+    result = triage.summarise(read_signin_events(path), alert)
+    assert result == triage.AlertSummary(
+        alert.rule, alert.time, alert.key, 80, utc("2026-11-22T01:12:04Z"),
+        utc("2026-11-22T01:29:50Z"), 40, 31, (),
+    )
+
+
+def test_last_night_command(capsys):
+    path = LOGS / "staff-signin-2026-11-22.jsonl"
+    assert main(["triage", str(path), "--rule", "SIGNIN-01"]) == 0
+    assert capsys.readouterr() == (
+        "SIGNIN-01 on staff-signin-2026-11-22.jsonl: 283 events, 1 alert\n"
+        "\n"
+        "SIGNIN-01 alert at 2026-11-22T01:16:20Z for 203.0.113.77\n"
+        "  failed sign-ins: 80, from 2026-11-22T01:12:04Z to 2026-11-22T01:29:50Z\n"
+        "  accounts: 40, at 31 branches\n"
+        "  sign-ins that worked from this address: none\n",
+        "",
+    )

@@ -9,6 +9,7 @@ LOGS = Path("data/logs")
 QUIET = LOGS / "staff-signin-2026-11-03.jsonl"
 FORGOTTEN = LOGS / "staff-signin-2026-11-05.jsonl"
 SHOP = LOGS / "shop-web-2026-11-07.log"
+LAST_NIGHT = LOGS / "staff-signin-2026-11-22.jsonl"
 
 
 def command(capsys, *args, stdout="", stderr="", exit_code=0):
@@ -59,14 +60,31 @@ def test_replay_forgotten(capsys):
                    "2026-11-05T07:06:40Z  SIGNIN-02  glm.pharm3  count=10\n")
 
 
-def test_top_accounts(capsys, tmp_path):
-    path = counts_file(tmp_path)
-    command(capsys, "top", path, "--failed", "--by", "account",
-            stdout=f"Failed sign-ins in {path.name} by account (top 10)\n"
-                   "    2  zam.pharm1\n    1  nsr.asst1\n    1  nsr.asst2\n")
+def test_top_accounts(capsys):
+    command(capsys, "top", LAST_NIGHT, "--failed", "--by", "account",
+            stdout="Failed sign-ins in staff-signin-2026-11-22.jsonl by account (top 10)\n"
+                   "    2  abb.pharm1\n"
+                   "    2  agz.pharm2\n"
+                   "    2  ams.asst2\n"
+                   "    2  dok.asst2\n"
+                   "    2  dok.pharm1\n"
+                   "    2  dtn.asst1\n"
+                   "    2  dtn.pharm1\n"
+                   "    2  fai.asst1\n"
+                   "    2  gdc.pharm1\n"
+                   "    2  glm.asst3\n")
 
 
 def test_top_addresses(capsys, tmp_path):
+    command(capsys, "top", LAST_NIGHT, "--failed", "--by", "source_ip",
+            stdout="Failed sign-ins in staff-signin-2026-11-22.jsonl by source_ip (top 10)\n"
+                   "   80  203.0.113.77\n"
+                   "    2  198.51.100.2\n"
+                   "    1  198.51.100.3\n"
+                   "    1  198.51.100.6\n"
+                   "    1  198.51.100.19\n"
+                   "    1  198.51.100.26\n"
+                   "    1  198.51.100.35\n")
     path = counts_file(tmp_path)
     command(capsys, "top", path, "--failed", "--by", "source_ip",
             stdout=f"Failed sign-ins in {path.name} by source_ip (top 10)\n"
@@ -151,3 +169,9 @@ def test_triage_availability(capsys):
     else:
         command(capsys, "triage", QUIET, "--rule", "SIGNIN-01",
                 stderr="error: triage is not available yet\n", exit_code=2)
+
+
+def test_replay_last_night(capsys):
+    command(capsys, "replay", LAST_NIGHT, "--rule", "SIGNIN-01",
+            stdout="SIGNIN-01 on staff-signin-2026-11-22.jsonl: 283 events, 1 alert\n"
+                   "2026-11-22T01:16:20Z  SIGNIN-01  203.0.113.77  count=20\n")

@@ -51,6 +51,29 @@
       "SIGNIN-03": []
     }
   },
+  "staff-signin-2026-11-22.jsonl": {
+    "lines": 283,
+    "failures": 87,
+    "successes": 196,
+    "outside": [
+      "203.0.113.77"
+    ],
+    "overnight_exceptions": [
+      "203.0.113.77"
+    ],
+    "alerts": {
+      "SIGNIN-01": [
+        [
+          "2026-11-22T01:16:20Z",
+          "203.0.113.77",
+          20,
+          ""
+        ]
+      ],
+      "SIGNIN-02": [],
+      "SIGNIN-03": []
+    }
+  },
   "shop-web-2026-11-07.log": {
     "lines": 2400,
     "failures": null,

@@ -16,7 +16,7 @@ def detect(events):
     failures = [e for e in events if e.outcome == "failure"]
     crossings = sliding_counts(
         failures,
-        key=lambda e: e.account,
+        key=lambda e: e.source_ip,
         minutes=WINDOW_MINUTES,
         threshold=THRESHOLD,
         quiet_minutes=QUIET_MINUTES,
